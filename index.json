@@ -1,0 +1,159 @@
+{
+  "format": 1,
+  "title": {
+    "en": "unevenjoy's DSH plugins",
+    "ru": "Плагины unevenjoy для DSH"
+  },
+  "description": {
+    "en": "Personal DeepSeek Harness bundles: a lean preset for local models, a confined-shell environment overlay, open-in-VSCodium, and a Tavily web-search provider. Every entry installs from a pinned commit of this repository.",
+    "ru": "Личные бандлы DeepSeek Harness: компактный пресет для локальных моделей, оверлей окружения для ограниченной оболочки, открытие в VSCodium и провайдер поиска Tavily. Каждая запись ставится из закреплённого коммита этого репозитория."
+  },
+  "plugins": [
+    {
+      "name": "@local/dsh-local-preset",
+      "title": {
+        "en": "Local model preset",
+        "ru": "Пресет для локальных моделей"
+      },
+      "description": {
+        "en": "Lean agent preset for local models with a small context window, plus the LM Studio context-window sync.",
+        "ru": "Компактный пресет агента для локальных моделей с небольшим окном контекста плюс синхронизация окна из LM Studio."
+      },
+      "icon": "icons/local-preset.svg",
+      "author": "unevenjoy",
+      "homepage": "https://github.com/unevenjoy/dsh-plugins/tree/main/packages/dsh-local-preset",
+      "repository": {
+        "url": "https://github.com/unevenjoy/dsh-plugins",
+        "directory": "packages/dsh-local-preset"
+      },
+      "keywords": [
+        "local",
+        "lm-studio",
+        "preset",
+        "context-window",
+        "small-model"
+      ],
+      "versions": [
+        {
+          "version": "1.1.0",
+          "publishTimestamp": 1796069804,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/unevenjoy/dsh-plugins",
+            "commit": "b363eb7557793fda6ae2d6f0cfaed4e6012e821f",
+            "path": "packages/dsh-local-preset"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-sandbox-shell-env",
+      "title": {
+        "en": "Sandbox shell environment",
+        "ru": "Окружение ограниченной оболочки"
+      },
+      "description": {
+        "en": "Environment overlay for confined model shell calls, plus the Nix devshell skill.",
+        "ru": "Оверлей окружения для shell-вызовов модели в песочнице плюс навык Nix devshell."
+      },
+      "icon": "icons/sandbox-shell-env.svg",
+      "author": "unevenjoy",
+      "homepage": "https://github.com/unevenjoy/dsh-plugins/tree/main/packages/dsh-sandbox-shell-env",
+      "repository": {
+        "url": "https://github.com/unevenjoy/dsh-plugins",
+        "directory": "packages/dsh-sandbox-shell-env"
+      },
+      "keywords": [
+        "shell",
+        "sandbox",
+        "nix",
+        "direnv",
+        "skill"
+      ],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796069804,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/unevenjoy/dsh-plugins",
+            "commit": "b363eb7557793fda6ae2d6f0cfaed4e6012e821f",
+            "path": "packages/dsh-sandbox-shell-env"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@local/open-in-codium",
+      "title": {
+        "en": "Open in VSCodium",
+        "ru": "Открыть в VSCodium"
+      },
+      "description": {
+        "en": "Open the previewed file or the workspace folder in VSCodium from the right sidebar.",
+        "ru": "Открывает просматриваемый файл или папку рабочей области в VSCodium из правой панели."
+      },
+      "icon": "icons/open-in-codium.svg",
+      "author": "unevenjoy",
+      "homepage": "https://github.com/unevenjoy/dsh-plugins/tree/main/packages/dsh-open-in-codium",
+      "repository": {
+        "url": "https://github.com/unevenjoy/dsh-plugins",
+        "directory": "packages/dsh-open-in-codium"
+      },
+      "keywords": [
+        "vscodium",
+        "editor",
+        "sidebar",
+        "preview"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1796069804,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/unevenjoy/dsh-plugins",
+            "commit": "b363eb7557793fda6ae2d6f0cfaed4e6012e821f",
+            "path": "packages/dsh-open-in-codium"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-web-search-tavily",
+      "title": {
+        "en": "Tavily web search",
+        "ru": "Поиск Tavily"
+      },
+      "description": {
+        "en": "Tavily-backed web_search provider: one HTTPS request per search instead of an auxiliary model turn.",
+        "ru": "Провайдер web_search на Tavily: один HTTPS-запрос вместо дополнительного хода модели."
+      },
+      "icon": "icons/tavily.svg",
+      "author": "unevenjoy",
+      "homepage": "https://github.com/unevenjoy/dsh-plugins/tree/main/packages/dsh-web-search-tavily",
+      "repository": {
+        "url": "https://github.com/unevenjoy/dsh-plugins",
+        "directory": "packages/dsh-web-search-tavily"
+      },
+      "keywords": [
+        "search",
+        "tavily",
+        "web",
+        "provider"
+      ],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796069804,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/unevenjoy/dsh-plugins",
+            "commit": "b363eb7557793fda6ae2d6f0cfaed4e6012e821f",
+            "path": "packages/dsh-web-search-tavily"
+          }
+        }
+      ]
+    }
+  ]
+}
