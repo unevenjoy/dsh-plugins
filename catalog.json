@@ -1,0 +1,66 @@
+{
+  "$comment": "Display metadata for the plugin index. index.json is generated from this file plus each package.json and the Git commit that last touched the package directory. Edit this file, run scripts/build-index.mjs, commit both.",
+  "title": {
+    "en": "unevenjoy's DSH plugins",
+    "ru": "Плагины unevenjoy для DSH"
+  },
+  "description": {
+    "en": "Personal DeepSeek Harness bundles: a lean preset for local models, a confined-shell environment overlay, open-in-VSCodium, and a Tavily web-search provider. Every entry installs from a pinned commit of this repository.",
+    "ru": "Личные бандлы DeepSeek Harness: компактный пресет для локальных моделей, оверлей окружения для ограниченной оболочки, открытие в VSCodium и провайдер поиска Tavily. Каждая запись ставится из закреплённого коммита этого репозитория."
+  },
+  "author": "unevenjoy",
+  "plugins": {
+    "@local/dsh-local-preset": {
+      "directory": "packages/dsh-local-preset",
+      "title": {
+        "en": "Local model preset",
+        "ru": "Пресет для локальных моделей"
+      },
+      "description": {
+        "en": "Lean agent preset for local models with a small context window, plus the LM Studio context-window sync.",
+        "ru": "Компактный пресет агента для локальных моделей с небольшим окном контекста плюс синхронизация окна из LM Studio."
+      },
+      "icon": "icons/local-preset.svg",
+      "keywords": ["local", "lm-studio", "preset", "context-window", "small-model"]
+    },
+    "dsh-sandbox-shell-env": {
+      "directory": "packages/dsh-sandbox-shell-env",
+      "title": {
+        "en": "Sandbox shell environment",
+        "ru": "Окружение ограниченной оболочки"
+      },
+      "description": {
+        "en": "Environment overlay for confined model shell calls, plus the Nix devshell skill.",
+        "ru": "Оверлей окружения для shell-вызовов модели в песочнице плюс навык Nix devshell."
+      },
+      "icon": "icons/sandbox-shell-env.svg",
+      "keywords": ["shell", "sandbox", "nix", "direnv", "skill"]
+    },
+    "@local/open-in-codium": {
+      "directory": "packages/dsh-open-in-codium",
+      "title": {
+        "en": "Open in VSCodium",
+        "ru": "Открыть в VSCodium"
+      },
+      "description": {
+        "en": "Open the previewed file or the workspace folder in VSCodium from the right sidebar.",
+        "ru": "Открывает просматриваемый файл или папку рабочей области в VSCodium из правой панели."
+      },
+      "icon": "icons/open-in-codium.svg",
+      "keywords": ["vscodium", "editor", "sidebar", "preview"]
+    },
+    "dsh-web-search-tavily": {
+      "directory": "packages/dsh-web-search-tavily",
+      "title": {
+        "en": "Tavily web search",
+        "ru": "Поиск Tavily"
+      },
+      "description": {
+        "en": "Tavily-backed web_search provider: one HTTPS request per search instead of an auxiliary model turn.",
+        "ru": "Провайдер web_search на Tavily: один HTTPS-запрос вместо дополнительного хода модели."
+      },
+      "icon": "icons/tavily.svg",
+      "keywords": ["search", "tavily", "web", "provider"]
+    }
+  }
+}

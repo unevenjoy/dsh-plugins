@@ -1,0 +1,15 @@
+# Bundle patch: the row this bundle inserts into the composed profile.
+#
+# The row names the package, not a file path, because `plugin_manager install_bundle`
+# installs this package into the profile and the loader then resolves the name from
+# there. Nothing is replaced: `sandbox-shell-env` is additive, and it decorates
+# whichever `ctx.shell` executor the profile already mounts.
+#
+# Every field is optional; an empty `config` is the working Nix-shaped default. Query
+# the live schema with `cordis_inspect_query` (`Config.listConfigs`, `entry:
+# sandbox-shell-env`) or read the configuration table in README.md.
+
+- insert:
+    - id: sandbox-shell-env
+      name: dsh-sandbox-shell-env
+      config: {}

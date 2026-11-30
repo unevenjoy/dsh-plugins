@@ -1,0 +1,28 @@
+# Bundle patch: what the index installs.
+#
+# The package was path-mounted by hand before (a `name:` pointing at lib/index.js
+# inside the profile patch). As a bundle it is installed by name, so the row below
+# names the package instead: `plugin_manager` puts it into the profile's
+# node_modules and the loader resolves it from there.
+#
+# Two rows are needed, exactly as in examples/profile-patch.yml:
+#
+#   1. `web` is pinned to this provider. Without the pin, a profile that mounts a
+#      second usable search provider raises WEB_PROVIDER_AMBIGUOUS at execution
+#      time instead of picking one. A replaceable entry replaces the target row's
+#      WHOLE `config`, so both fields are restated deliberately.
+#   2. the provider row itself is inserted.
+#
+# Removing this bundle removes the provider but not the `web` pin above; delete
+# the pin by restoring the fields in the profile's own cordis.patch.yml.
+
+- id: web
+  config:
+    searchProvider: tavily
+    fetchProvider: http
+
+- insert:
+    - id: web-search-tavily
+      name: dsh-web-search-tavily
+      config:
+        apiKeyEnv: TAVILY_API_KEY

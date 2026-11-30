@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Open in Codium",
+    "description": "Adds Codium buttons to the right sidebar: one opens the previewed file, one opens the workspace folder in VSCodium."
+  }
+}

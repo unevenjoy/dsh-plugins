@@ -1,0 +1,59 @@
+# Example overlay that gives confined model shell calls a writable cache root.
+#
+# This file is for evaluating the plugin WITHOUT installing it:
+#
+#   dsh web --patch /absolute/path/to/examples/profile-patch.yml
+#
+# To actually install it, use `plugin_manager` with `action: install_bundle` and this
+# package's directory as the target — it selects the bundle's own cordis.patch.yml, which
+# names the package instead of a file path. Do not copy this file into a profile by hand:
+# every hand-made write outside the workspace needs its own approval, and the row below
+# would then point at a development checkout rather than at the installed package.
+#
+# This entry is purely additive: it replaces no row. It decorates whichever
+# `ctx.shell` executor the profile already mounts (`dsh-bash-sandbox`,
+# `dsh-bash-local`, …), so there is nothing to disable first and no ordering
+# requirement against the `bash` row. A profile with no shell service simply never
+# runs it.
+
+- insert:
+    # The name is a filesystem path because this plugin is not published; a patch-relative
+    # `./…` path works here too, but an absolute path is what you want inside
+    # ~/.dsh/profiles/<profile>/cordis.patch.yml.
+    #
+    # Point at the ENTRY FILE, not the directory: the loader turns the path into a file://
+    # URL and imports it natively, and native ESM does not resolve a directory through
+    # package.json#main. A directory path fails with
+    # "Directory import ... is not supported resolving ES modules".
+    - id: sandbox-shell-env
+      name: /Users/newbie/Documents/deepseek-harness/default-workspace/dsh-sandbox-shell-env/lib/index.js
+      config:
+        # Everything below is optional; these are the defaults, shown for reference.
+        #
+        # Modes whose calls receive the overlay. `read-only` denies every write and
+        # `danger-full-access` is unfenced, so neither benefits from a redirect.
+        modes:
+          - workspace-write
+
+        # What `{cacheRoot}` expands to. Empty means `<workspaceRoot>/.dsh/cache`, or the
+        # platform temp directory when a call carries no workspace root. The workspace is
+        # the default because under the Linux bwrap profile `workspace-write` provides an
+        # *ephemeral* /tmp — a temp-anchored cache would be discarded between commands.
+        # On macOS the host /tmp is persistent, so this is a reasonable alternative there:
+        #   cacheRoot: /tmp/dsh-nix-cache
+        cacheRoot: ''
+
+        # Variables merged into a confined call. Known tokens: {cacheRoot},
+        # {workspaceRoot}, {tmpdir}. The `DSH_` prefix is reserved by
+        # @deepseek-ai/dsh-shell-env and rejected here.
+        variables:
+          XDG_CACHE_HOME: '{cacheRoot}'
+          # Nix keeps its per-user profiles and gc roots under XDG_STATE_HOME. Opt in only
+          # when a confined command must install into a profile (`nix profile install`) or
+          # a tool needs its gc roots to survive; it also moves that tool's state into the
+          # workspace, which is why it is not a default.
+          # XDG_STATE_HOME: '{cacheRoot}/state'
+
+        # Create the expanded cache root before a command runs. A failure is logged and
+        # ignored so the tool reports its own diagnosis instead of this plugin's.
+        createCacheRoot: true

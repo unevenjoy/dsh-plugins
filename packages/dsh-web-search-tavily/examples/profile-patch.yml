@@ -1,0 +1,53 @@
+# Example overlay that switches the harness web search from the shipped
+# `deepseek-official` backend to Tavily.
+#
+# Apply it without touching your profile (good for evaluation):
+#
+#   dsh web --patch /absolute/path/to/examples/profile-patch.yml
+#
+# Or make it permanent by appending these entries to your user patch, which is
+# applied after every bundle layer:
+#
+#   ~/.dsh/profiles/web/cordis.patch.yml   (this profile only)
+#   ~/.dsh/cordis.patch.yml                (every profile; outranks the above)
+#
+# A patch entry REPLACES the targeted row's whole `config`, so each override below
+# restates every field it wants to keep. Rows are matched by `id`.
+
+# 1. Pin the seam to this provider.
+#    Without the pin, two usable search providers would make the seam raise
+#    WEB_PROVIDER_AMBIGUOUS at execution time rather than pick one silently.
+- id: web
+  config:
+    searchProvider: tavily
+    fetchProvider: http
+
+# 2. Mount the provider. The name is a filesystem path because this plugin is not
+#    published; a patch-relative `./…` path works here too, but an absolute path is
+#    what you want inside ~/.dsh/profiles/web/cordis.patch.yml.
+#
+#    Point at the ENTRY FILE, not the directory: the loader turns the path into a
+#    file:// URL and imports it natively, and native ESM does not resolve a directory
+#    through package.json#main. A directory path fails with
+#    "Directory import ... is not supported resolving ES modules".
+- insert:
+    - id: web-search-tavily
+      name: /Users/newbie/Documents/deepseek-harness/default-workspace/dsh-web-search-tavily/lib/index.js
+      config:
+        apiKeyEnv: TAVILY_API_KEY
+        # Everything below is optional; these are the defaults, shown for reference.
+        # searchDepth: basic          # basic | advanced | fast | ultra-fast
+        # topic: general              # general | news | finance
+        # includeAnswer: basic        # false | true | basic | advanced
+        # maxResults: 5               # 1..20
+        # timeoutMs: 30000
+        # baseURL: https://api.tavily.com
+        # includeDomains: []
+        # excludeDomains: []
+        # timeRange: week             # day | week | month | year
+        # days: 7
+
+    # 3. Optional: stop paying for the DeepSeek search route entirely. Leave it
+    #    enabled if you want to switch back by editing only the `web` row above.
+    # - id: web-search-deepseek
+    #   disabled: true

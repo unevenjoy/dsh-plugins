@@ -1,0 +1,25 @@
+{
+  "name": "@local/dsh-local-preset",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Lean agent preset for local models with a small context window, plus the LM Studio context-window sync",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json",
+    "./fs-tools": "./lib/fs-tools.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "lib/**/*.js",
+    "cordis.patch.yml",
+    "README.md",
+    "scripts/*.mjs"
+  ],
+  "license": "MIT"
+}

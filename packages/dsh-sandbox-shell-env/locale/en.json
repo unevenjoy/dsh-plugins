@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Sandbox Shell Env",
+    "description": "Redirects confined shell caches (Nix, direnv) into the workspace, and ships the nix-devshell skill."
+  }
+}
