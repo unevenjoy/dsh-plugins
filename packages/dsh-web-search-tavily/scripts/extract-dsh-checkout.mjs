@@ -31,9 +31,11 @@ const SEED_PACKAGES = [
   '@deepseek-ai/dsh-credentials',
   '@deepseek-ai/dsh-launch-environment',
   '@deepseek-ai/schemastery',
-  // Browser-half dependencies. `test/settings.test.mjs` loads the real client module so a renamed
-  // export or a wrong prop fails there rather than as a blank page in the browser.
+  // Browser-half dependencies. `test/settings.test.mjs` loads the real client bundles so a renamed
+  // export, or a module id nothing provides, fails there rather than as a blank page in the browser.
+  // `ui-react` is the row whose `provides` field supplies `react` and `react/jsx-runtime`.
   '@deepseek-ai/dsh-client-ui-primitives',
+  '@deepseek-ai/dsh-client-ui-react',
 ]
 
 /** Default location of the shipped archive inside the macOS application bundle. */

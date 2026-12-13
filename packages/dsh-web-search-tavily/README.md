@@ -208,16 +208,24 @@ installed from the public registry in one `npm` call.
 That last step is what makes the browser-half tests worth having. A stubbed module cannot stand in
 for a real one here: ESM validates named imports at link time, so `import { createStore } from
 'zustand/vanilla'` fails against a proxy that exports only a default. Installing the real packages
-means `test/settings.test.mjs` exercises the **real** `SettingsFormModel` and the **real** 282-export
+means `test/settings.test.mjs` exercises the **real** `SettingsFormModel` and the **real** 356-export
 `ui-primitives`, not a hand-written imitation that agrees with whatever the test author believed.
 
 The checkout is cached: `--force` refreshes it after a harness upgrade, `--harness <path>` points at a
 non-default installation. It is a test fixture, never a runtime path — the launcher supplies these
 modules itself. `node_modules` is ~84 MB, mostly shiki and the markdown pipeline, and is gitignored.
 
-One hook is needed. `test-support/client-hooks.mjs` resolves the `.css` module imports inside
-`ui-primitives`, which Vite would have processed at build time. The test registers it itself, so a
-plain `node --test` works with no CLI flag.
+Two accommodations are needed, both because a Client bundle is not a Node module:
+
+- `test-support/client-hooks.mjs` resolves the `.css` module imports inside `ui-primitives`, which
+  Vite would have processed at build time;
+- `test-support/client-modules.mjs` replays the harness module loader. Since DSH 0.2.3 `ui-react` and
+  `ui-primitives` are `immediately` dynamic plugin packages whose package **root** is a Host stub
+  exporting only an empty `apply`, so the controls exist only in the browser bundle. The helper
+  imports a bundle with a capturing `window.__ModuleLoader__`, materializes its package-local chunks,
+  and reads a row's `provides` field (which is how `ui-react` supplies `react` and
+  `react/jsx-runtime`). It also installs inert `window`/`document` stand-ins, since the bundle touches
+  them at module scope.
 
 ### What the suite covers
 
@@ -229,15 +237,15 @@ plain `node --test` works with no CLI flag.
   `CONFIGURED_MISSING` path, seam-level `maxResults` truncation, and key resolution through a mounted
   credentials service.
 - `test/settings.test.mjs` — the settings surface: the namespace contract between the two halves,
-  which module specifiers the client half requires against the shell's own module table (captured in
-  `test/fixtures/shell-module-table.js`), the volatile/control agreement, and the browser half driven
-  through the real `SettingsFormModel` to check that each control stages the right write — including
-  that an enum value crosses as its schema literal and the tri-state answer as JSON rather than a
-  string.
+  which module specifiers the client half requires against the ids the composition actually provides
+  (read from the real `ui-react` and `ui-primitives` bundles rather than a restated list), the
+  volatile/control agreement, and the browser half driven through the real `SettingsFormModel` to
+  check that each control stages the right write — including that an enum value crosses as its schema
+  literal and the tri-state answer as JSON rather than a string.
 
 ## Verified against
 
-Harness `0.2.0-rc.2` (DeepSeek Harness.app, macOS, Node 24.18.1). `62/62` tests pass across the
+Harness `0.3.0-rc.1` (DeepSeek Harness.app, macOS, Node 26.14.0). `61/61` tests pass across the
 three suites, and the loader imports the plugin and reads its schema — checked with
 
 ```bash

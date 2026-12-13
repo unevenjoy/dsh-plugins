@@ -1,6 +1,6 @@
 {
   "name": "dsh-web-search-tavily",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Tavily-backed web search provider for the DeepSeek Harness (ctx.web seam)",
   "type": "module",
@@ -15,6 +15,9 @@
     "./package.json": "./package.json"
   },
   "icon": "./icon.svg",
+  "engines": {
+    "dsh": "^0.3.0-rc.1"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
@@ -41,10 +44,10 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.0.4",
-    "@deepseek-ai/dsh-credentials": "^0.2.0-rc.2",
-    "@deepseek-ai/dsh-launch-environment": "^0.2.0-rc.2",
-    "@deepseek-ai/dsh-web": "^0.2.0-rc.2"
+    "@deepseek-ai/cordis": "^4.2.0",
+    "@deepseek-ai/dsh-credentials": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-launch-environment": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-web": "^0.3.0-rc.1"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/cordis": {

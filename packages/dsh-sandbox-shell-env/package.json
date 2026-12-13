@@ -1,6 +1,6 @@
 {
   "name": "dsh-sandbox-shell-env",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Environment overlay for confined model shell calls, plus the Nix devshell skill",
   "type": "module",
@@ -13,6 +13,9 @@
     "./package.json": "./package.json"
   },
   "icon": "./icon.svg",
+  "engines": {
+    "dsh": "^0.3.0-rc.1"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
@@ -32,11 +35,11 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.0.4",
-    "@deepseek-ai/dsh-bash-local": "^0.2.0-rc.2",
-    "@deepseek-ai/dsh-shell": "^0.2.0-rc.2",
-    "@deepseek-ai/dsh-skill": "^0.2.0-rc.2",
-    "@deepseek-ai/schemastery": "^3.18.4"
+    "@deepseek-ai/cordis": "^4.2.0",
+    "@deepseek-ai/dsh-bash-local": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-shell": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-skill": "^0.3.0-rc.1",
+    "@deepseek-ai/schemastery": "^3.20.0"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/cordis": {

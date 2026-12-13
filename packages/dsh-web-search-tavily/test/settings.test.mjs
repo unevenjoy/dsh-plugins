@@ -9,9 +9,9 @@
  *    the browser half spells that id literally. If the two disagree the page silently never
  *    appears — no error, no log. They are asserted equal here.
  * 2. **Invented primitives or props.** Every control the client imports is the *real* one from
- *    the harness checkout, and the module table it requires is the shell's *real* table (see
- *    the fixture): a renamed export, or a specifier the shell does not actually provide, fails
- *    here instead of producing a blank page in the browser.
+ *    the harness checkout, and every module id it requires is one a harness row provides: a
+ *    renamed export, or a specifier nothing in the composition provides, fails here instead of
+ *    producing a blank page in the browser.
  * 3. **Volatile/control mismatch.** Only `.volatile()` Config fields are writable through a
  *    settings form. A field the page renders without that marker would produce a form whose
  *    save the Host rejects; a volatile field with no control would be editable only by hand.
@@ -25,7 +25,7 @@ import { fileURLToPath } from 'node:url'
 
 import { Config, SETTINGS_NAMESPACE, SETTINGS_PAGE_FIELDS } from '../lib/index.js'
 import { resolve as cssResolve } from '../test-support/client-hooks.mjs'
-import { shellTableSource } from './fixtures/shell-module-table.js'
+import { loadClientBundle, providedModuleIds } from '../test-support/client-modules.mjs'
 
 // Teach Node to resolve the CSS-module imports inside `ui-primitives`, before loading it. Registering
 // here keeps the suite runnable with a plain `node --test`, with no CLI flag to remember. The helper
@@ -34,14 +34,23 @@ registerHooks({ resolve: cssResolve })
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
-/** The real shared primitives the browser half renders, loaded through the hook. */
-const primitives = await import('@deepseek-ai/dsh-client-ui-primitives')
+/** The real shared primitives the browser half renders: the browser bundle, not the Host stub. */
+const { exports: primitives } = await loadClientBundle('@deepseek-ai/dsh-client-ui-primitives')
 
-/** The module ids the browser shell's table provides, bound to their real implementations. */
-const shellModuleIds = new Function(
-  'Ef', 'If', 'Rf', 'Df', 'sf', 'lh', 'hh', 'sE', 'XS',
-  `return Object.keys((${shellTableSource})())`,
-)('react', 'react/jsx-runtime', 'react-dom', 'react-dom/client', 'cordis', 'store', 'slots', 'primitives', 'dockkit')
+/**
+ * The module ids the composition provides to this plugin.
+ *
+ * The shell's static table is only `@deepseek-ai/cordis`, `zod`, and
+ * `@deepseek-ai/dsh-client-store`; React arrives from the `ui-react` row's `provides` field, and
+ * `ui-primitives` registers itself under its package name. Both facts are read from the real
+ * bundles so a rename cannot leave this list stale.
+ */
+const shellProvides = new Set([
+  'react',
+  'react/jsx-runtime',
+  ...(await providedModuleIds('@deepseek-ai/dsh-client-ui-react')),
+  '@deepseek-ai/dsh-client-ui-primitives',
+])
 
 /**
  * A minimal `window.__ModuleLoader__` plus the module table the client half requires.
@@ -67,7 +76,9 @@ function loadClientHalf() {
   moduleTable['@deepseek-ai/dsh-client-ui-primitives'] = primitives
 
   let spec
+  const previousWindow = globalThis.window
   globalThis.window = {
+    ...previousWindow,
     __ModuleLoader__: {
       load(loaded) {
         spec = loaded
@@ -78,9 +89,13 @@ function loadClientHalf() {
       },
     },
   }
-  // eslint-disable-next-line no-new-func -- the point is to execute the browser bundle body.
-  new Function(readFileSync(resolve(projectRoot, 'lib/client.js'), 'utf8'))()
-  delete globalThis.window
+  try {
+    // eslint-disable-next-line no-new-func -- the point is to execute the browser bundle body.
+    new Function(readFileSync(resolve(projectRoot, 'lib/client.js'), 'utf8'))()
+  } finally {
+    if (previousWindow === undefined) delete globalThis.window
+    else globalThis.window = previousWindow
+  }
   return { spec, exports: spec.exports }
 }
 
@@ -165,7 +180,7 @@ describe('settings namespace contract', () => {
 })
 
 describe('module table agreement', () => {
-  it('requires only specifiers the browser shell actually provides', () => {
+  it('requires only specifiers the composition actually provides', () => {
     const { spec } = loadClientHalf()
     const required = []
     // Re-run the factory against a recording table to capture every specifier the client asks for.
@@ -174,11 +189,7 @@ describe('module table agreement', () => {
       return id === '@deepseek-ai/dsh-client-ui-primitives' ? primitives : {}
     })
     for (const id of required) {
-      const provided = shellModuleIds.includes(id)
-      // Host-provided plugin modules resolve through the loader's manifest rather than the
-      // shell's static table; only the static-table ids are checked here.
-      const isHostProvided = id.startsWith('@deepseek-ai/dsh-client-')
-      assert.ok(provided || isHostProvided, `the shell provides neither statically nor as a plugin: ${id}`)
+      assert.ok(shellProvides.has(id), `nothing in the composition provides the module id: ${id}`)
     }
   })
 
