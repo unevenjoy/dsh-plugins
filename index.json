@@ -72,12 +72,12 @@
       ],
       "versions": [
         {
-          "version": "0.1.0",
-          "publishTimestamp": 1796069804,
+          "version": "0.1.1",
+          "publishTimestamp": 1797203238,
           "source": {
             "type": "git",
             "url": "https://github.com/unevenjoy/dsh-plugins",
-            "commit": "b363eb7557793fda6ae2d6f0cfaed4e6012e821f",
+            "commit": "4cbb583f6889861851006e77a5ab602c4245e576",
             "path": "packages/dsh-sandbox-shell-env"
           }
         }
@@ -144,12 +144,12 @@
       ],
       "versions": [
         {
-          "version": "0.1.0",
-          "publishTimestamp": 1796069804,
+          "version": "0.1.1",
+          "publishTimestamp": 1797203238,
           "source": {
             "type": "git",
             "url": "https://github.com/unevenjoy/dsh-plugins",
-            "commit": "b363eb7557793fda6ae2d6f0cfaed4e6012e821f",
+            "commit": "4cbb583f6889861851006e77a5ab602c4245e576",
             "path": "packages/dsh-web-search-tavily"
           }
         }
