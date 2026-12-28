@@ -179,10 +179,10 @@ and is never consulted at runtime.
 
 ## Verified against
 
-- Harness `0.3.0-rc.1`: packages `@deepseek-ai/dsh-shell`, `@deepseek-ai/dsh-bash-local`,
-  `@deepseek-ai/dsh-bash-sandbox`, `@deepseek-ai/dsh-skill` `0.3.0-rc.1`; `@deepseek-ai/cordis`
-  `4.2.0`; `@deepseek-ai/schemastery` `3.20.0`, on Node `26.14.0`.
-- The package declares `engines.dsh: ^0.3.0-rc.1`, so a harness outside that range refuses the row
+- Harness `0.4.0-rc.1`: packages `@deepseek-ai/dsh-shell`, `@deepseek-ai/dsh-bash-local`,
+  `@deepseek-ai/dsh-bash-sandbox`, `@deepseek-ai/dsh-skill` `0.4.0-rc.1`; `@deepseek-ai/cordis`
+  `4.3.0`; `@deepseek-ai/schemastery` `3.21.0`, on Node `24.22.3`.
+- The package declares `engines.dsh: ^0.4.0-rc.1`, so a harness outside that range refuses the row
   instead of mounting a decorator written against a different shell seam.
 - A macOS arm64 host with Determinate Nix 2.29.0 (multi-user daemon, `/nix` on its own APFS volume),
   `workspace-write`, and the Seatbelt runner: `nix flake metadata github:edolstra/flake-compat`

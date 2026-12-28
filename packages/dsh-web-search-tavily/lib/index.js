@@ -43,7 +43,7 @@ export const TAVILY_MAX_RESULTS_LIMIT = 20
 export const TAVILY_DEFAULT_MAX_RESULTS = 5
 
 /** Attribution header sent on every request. Bump with the package version. */
-const USER_AGENT = 'dsh-web-search-tavily/0.1.0'
+const USER_AGENT = 'dsh-web-search-tavily/0.1.2'
 
 /** Optional API-root override, resolved from the launching environment. */
 const TAVILY_BASE_URL_ENV = 'TAVILY_BASE_URL'

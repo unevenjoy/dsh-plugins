@@ -2,12 +2,14 @@
  * Open the previewed file, or the workspace folder, in VSCodium from the right
  * sidebar.
  *
- * Both controls reuse the Session Remote that DSH already uses to hand a Host
- * path to a native application: `workspacePathApplications` lists the handlers
- * the OS registered for the path, and `openWorkspacePath` launches one of them
- * after the Host verifies the path. The bundle therefore needs no Host route,
- * no subprocess, and no application catalog of its own; when VSCodium is not a
- * registered handler for a path, the control is not rendered.
+ * Both controls reuse the `desktopFiles` Remote that DSH already uses to hand a
+ * Host path to a native application: `applications` lists the handlers the OS
+ * registered for the path, and `open` launches one of them after the Host
+ * verifies the path. The bundle therefore needs no Host route, no subprocess,
+ * and no application catalog of its own; when VSCodium is not a registered
+ * handler for a path, the control is not rendered. Both slots also report a
+ * `hostId` for remote execution hosts, where the local desktop has no path to
+ * open, so the control is hidden there.
  */
 
 window.__ModuleLoader__.load({
@@ -68,7 +70,7 @@ window.__ModuleLoader__.load({
      */
     function createAction(ctx, mode) {
       return function CodiumAction(props) {
-        const { absolutePath, t } = props
+        const { absolutePath, hostId, t } = props
         const [application, setApplication] = React.useState(null)
         const [phase, setPhase] = React.useState('idle')
         const [iconFailed, setIconFailed] = React.useState(false)
@@ -78,7 +80,8 @@ window.__ModuleLoader__.load({
           setApplication(null)
           setPhase('idle')
           setIconFailed(false)
-          if (typeof absolutePath !== 'string' || absolutePath === '') {
+          const isRemote = hostId !== undefined && hostId !== ''
+          if (isRemote || typeof absolutePath !== 'string' || absolutePath === '') {
             setApplication(undefined)
             return undefined
           }
@@ -86,7 +89,7 @@ window.__ModuleLoader__.load({
           let live = true
           void (async () => {
             try {
-              const answer = await ctx.remote.session.workspacePathApplications({ path: absolutePath }, controller.signal)
+              const answer = await ctx.remote.desktopFiles.applications({ path: absolutePath }, controller.signal)
               if (live) setApplication(answer && answer.ok ? findCodium(answer.value) : undefined)
             }
             catch (error) {
@@ -100,7 +103,7 @@ window.__ModuleLoader__.load({
             live = false
             controller.abort()
           }
-        }, [absolutePath])
+        }, [absolutePath, hostId])
 
         if (application === null || application === undefined) return null
 
@@ -132,7 +135,7 @@ window.__ModuleLoader__.load({
           if (busy) return
           setPhase('busy')
           try {
-            const answer = await ctx.remote.session.openWorkspacePath({ path: absolutePath, application: application.id })
+            const answer = await ctx.remote.desktopFiles.open({ path: absolutePath, application: application.id })
             setPhase(answer && answer.ok ? 'idle' : 'failed')
           }
           catch (error) {
@@ -168,7 +171,7 @@ window.__ModuleLoader__.load({
     }
 
     return {
-      inject: ['slots', 'locale', 'remote', 'remote.session'],
+      inject: ['slots', 'locale', 'remote', 'remote:desktopFiles'],
       apply(ctx) {
         const fileAction = createAction(ctx, 'file')
         const folderAction = createAction(ctx, 'folder')

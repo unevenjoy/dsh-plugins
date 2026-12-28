@@ -175,7 +175,7 @@ describe('settings namespace contract', () => {
 
   it('requests only services the shell registers', () => {
     const { exports } = loadClientHalf()
-    assert.deepEqual(exports.inject, ['slots', 'locale', 'remote', 'remote.credentials', 'configForms'])
+    assert.deepEqual(exports.inject, ['slots', 'locale', 'remote', 'remote:credentials', 'configForms'])
   })
 })
 

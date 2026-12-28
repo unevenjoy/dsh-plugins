@@ -44,10 +44,13 @@
   в самом результате инструмента, поэтому он сохраняется и при `complete: true`.
 * `bash` работает только в foreground: `run_in_background`, `job_output`,
   `job_list`, `job_kill` не оплачиваются токенами.
-* Компакция настроена под реальное окно: штатный `headroomTokens: 65536`
-  физически не влезает в 32k–64k окно (условие `W − O − B > 0` не выполняется),
-  поэтому пресет задаёт свои `thresholdRatio: 0.75`, `headroomTokens: 8192`,
-  `retainRatio: 0.25`.
+* Компакция настроена под реальное окно: штатный `headroomTokens: 32768`
+  физически не влезает в 32k–64k окно, поэтому пресет задаёт свои
+  `thresholdRatio: 0.6`, `headroomTokens: 2048`, `maxTokens: 4096`,
+  `minSummaryTokens: 1024`, `retainTail: true`, `retainRatio: 0.25`.
+  `retainTail` возвращает прежнюю форму удержания хвоста оригинальных
+  сообщений (в DSH 0.4 по умолчанию они цитируются внутри checkpoint), а
+  `minSummaryTokens` позволяет уместить запрос суммаризации в окно 8k.
 
 ## Установка
 
@@ -99,7 +102,8 @@ DSH не спрашивает сервер о ёмкости: на каждый 
 из каталога/конфига (`entry.contextWindow ?? defaultContextWindow ?? 1_000_000`).
 Дальше это число попадает в `request/context`, сворачивается token-meter'ом и
 служит компакции окном `W` для формулы `floor(min(W × thresholdRatio,
-W − O − headroomTokens))`.
+W − headroomTokens))` (в DSH 0.4 выходной лимит `O` из порога больше не
+вычитается).
 
 Поэтому бандл монтирует отдельную Host-строку `local-context-sync`
 ([lib/index.js](lib/index.js), не часть пресета): раз в 8 секунд она опрашивает

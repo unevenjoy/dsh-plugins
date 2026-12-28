@@ -245,8 +245,8 @@ Two accommodations are needed, both because a Client bundle is not a Node module
 
 ## Verified against
 
-Harness `0.3.0-rc.1` (DeepSeek Harness.app, macOS, Node 26.14.0). `61/61` tests pass across the
-three suites, and the loader imports the plugin and reads its schema — checked with
+Harness `0.4.0-rc.1` (Nix runtime install, Node 24.22.3). `61/61` tests pass across the three
+suites, and the loader imports the plugin and reads its schema — checked with
 
 ```bash
 DSH_HOME=/tmp/dshhome dsh --profile web \

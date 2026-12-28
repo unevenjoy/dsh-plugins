@@ -1,9 +1,12 @@
 {
   "name": "@local/dsh-local-preset",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "Lean agent preset for local models with a small context window, plus the LM Studio context-window sync",
   "type": "module",
+  "engines": {
+    "dsh": "^0.4.0-rc.1"
+  },
   "main": "lib/index.js",
   "exports": {
     ".": "./lib/index.js",

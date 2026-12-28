@@ -1,9 +1,12 @@
 {
   "name": "@local/open-in-codium",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Open the previewed file or the workspace folder in VSCodium from the right sidebar",
   "type": "module",
+  "engines": {
+    "dsh": "^0.4.0-rc.1"
+  },
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -28,6 +31,7 @@
       "inject": [
         "@deepseek-ai/dsh-api-remotes",
         "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-api-workspace-files",
         "@deepseek-ai/dsh-client-ui-sidebar-right",
         "@deepseek-ai/dsh-client-ui-sidebar-documentpreview",
         "@deepseek-ai/dsh-client-ui-sidebar-files"

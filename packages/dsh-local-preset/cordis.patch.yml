@@ -117,14 +117,25 @@
               - id: compaction-basic
                 name: '@deepseek-ai/dsh-compaction-basic'
                 config:
-                  # The shipped 65,536-token headroom can never fit a local
+                  # DSH 0.4 computes the pressure trigger without deducting the
+                  # output cap: min(W × thresholdRatio, W − headroomTokens).
+                  # The shipped 32,768-token headroom can never fit a local
                   # window, and a fixed 8k headroom started binding at 32k (it
-                  # compacted at 50%). 2k keeps the term at `window - output - 2k`,
-                  # and 60% sits below the ~22.5k pressure where the MLX backend
+                  # compacted at 50%). 2k keeps the second term at W − 2k, and
+                  # 60% sits below the ~22.5k pressure where the MLX backend
                   # crashed twice in a row on this machine.
+                  #
+                  # DSH 0.4 keeps recent messages as a quoted block in the
+                  # checkpoint by default; retainTail restores the older
+                  # original-message tail sized by retainRatio. minSummaryTokens
+                  # lets an 8k window fit its summary request (the default,
+                  # min(16384, maxTokens) = 4096, needs more room than 40% of
+                  # an 8k window leaves).
                   thresholdRatio: 0.6
                   headroomTokens: 2048
                   maxTokens: 4096
+                  minSummaryTokens: 1024
+                  retainTail: true
                   retainRatio: 0.25
               - id: command-compact
                 name: '@deepseek-ai/dsh-command-compact'
@@ -232,14 +243,25 @@
               - id: compaction-basic
                 name: '@deepseek-ai/dsh-compaction-basic'
                 config:
-                  # The shipped 65,536-token headroom can never fit a local
+                  # DSH 0.4 computes the pressure trigger without deducting the
+                  # output cap: min(W × thresholdRatio, W − headroomTokens).
+                  # The shipped 32,768-token headroom can never fit a local
                   # window, and a fixed 8k headroom started binding at 32k (it
-                  # compacted at 50%). 2k keeps the term at `window - output - 2k`,
-                  # and 60% sits below the ~22.5k pressure where the MLX backend
+                  # compacted at 50%). 2k keeps the second term at W − 2k, and
+                  # 60% sits below the ~22.5k pressure where the MLX backend
                   # crashed twice in a row on this machine.
+                  #
+                  # DSH 0.4 keeps recent messages as a quoted block in the
+                  # checkpoint by default; retainTail restores the older
+                  # original-message tail sized by retainRatio. minSummaryTokens
+                  # lets an 8k window fit its summary request (the default,
+                  # min(16384, maxTokens) = 4096, needs more room than 40% of
+                  # an 8k window leaves).
                   thresholdRatio: 0.6
                   headroomTokens: 2048
                   maxTokens: 4096
+                  minSummaryTokens: 1024
+                  retainTail: true
                   retainRatio: 0.25
               - id: command-compact
                 name: '@deepseek-ai/dsh-command-compact'

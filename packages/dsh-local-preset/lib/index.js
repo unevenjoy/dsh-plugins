@@ -266,9 +266,9 @@ async function syncOnce(ctx, logger) {
  * @param ctx - plugin context; every service below is injected.
  */
 export function apply(ctx) {
-  ctx.inject(['timer', 'configEditor'], child => {
+  ctx.inject(['std:timer', 'configEditor'], child => {
     const logger = child.logger
-    child.effect(() => child.timer.interval(() => {
+    child.effect(() => child.std.timer.interval(() => {
       void syncOnce(child, logger).catch((error) => {
         logger?.warn?.(`local-context-sync: ${error instanceof Error ? error.message : String(error)}`)
       })

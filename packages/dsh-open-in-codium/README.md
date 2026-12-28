@@ -11,11 +11,11 @@ Adds a compact **Codium** button to the right sidebar:
 
 ## How it works
 
-The buttons reuse the Session Remote that DSH already uses to hand a Host path to
-a native application: `workspacePathApplications` lists the handlers the operating
-system registered for a path, and `openWorkspacePath` launches one of them after the
-Host verifies the path. The bundle has no Host route and starts no subprocess, so
-the launch permissions stay owned by the shipped `dsh-host-open-in-app` path.
+The buttons reuse the `desktopFiles` Remote that DSH already uses to hand a Host
+path to a native application: `applications` lists the handlers the operating
+system registered for a path, and `open` launches one of them after the Host
+verifies the path. The bundle has no Host route and starts no subprocess, so the
+launch permissions stay owned by the shipped desktop-files service.
 
 VSCodium is launched through its registered application bundle (for example
 `/nix/store/…-vscodium/Applications/VSCodium.app` on Nix), not through a shell
@@ -27,7 +27,9 @@ command, so the deployment's `PATH` is irrelevant.
   type. On macOS that covers folders and text or source files; images, PDFs, and
   extensionless files generally have no VSCodium association and show no button.
 - The file's Host path must be available to the preview; remote or unwritable
-  sessions without a Host mapping show no button.
+  sessions without a Host mapping show no button. The slots report a `hostId`
+  for remote execution hosts, and the control hides itself there because the
+  local desktop has no path to open.
 - The application list is queried once per opened path; re-opening a tab queries
   again. Installing VSCodium while the page is open needs a new preview or a page
   reload before its button appears.

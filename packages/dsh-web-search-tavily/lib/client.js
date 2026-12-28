@@ -378,7 +378,7 @@ window.__ModuleLoader__.load({
     class TavilyCardController {
       /**
        * @param scope - the bound settings scope for this plugin's namespace.
-       * @param ctx - the page plugin's context, whose `remote.credentials` namespace answers
+       * @param ctx - the page plugin's context, whose `remote:credentials` namespace answers
        *   for the credential the section references.
        */
       constructor(scope, ctx) {
@@ -506,7 +506,7 @@ window.__ModuleLoader__.load({
     const SETTINGS_NS = 'web-search-tavily'
 
     /** Required services (cordis fiber inject). */
-    const inject = ['slots', 'locale', 'remote', 'remote.credentials', 'configForms']
+    const inject = ['slots', 'locale', 'remote', 'remote:credentials', 'configForms']
 
     /**
      * Mount the Tavily settings page while the Host serves its namespace.
